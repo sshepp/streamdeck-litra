@@ -81,7 +81,7 @@ Quit **Logitech G HUB** if HID access fights the plugin (especially on macOS).
 
 **To build from source** (contributors only)
 
-- Node.js **20**
+- Node.js **24**
 - npm
 
 ## Install (prebuilt)
