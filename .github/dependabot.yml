@@ -20,9 +20,10 @@ updates:
           - "@types/*"
           - "@tsconfig/*"
     ignore:
-      # @rollup/plugin-typescript does not support TypeScript 6+/7 yet
+      # `typescript` is an alias for @typescript/typescript6, because
+      # @rollup/plugin-typescript cannot load TypeScript 7. tsc comes from @typescript/native
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
-      # Keep Node types aligned with the Node 24 runtime used in CI/packaging
+      # Keep Node types aligned with the Node 26 runtime used in CI/packaging
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]

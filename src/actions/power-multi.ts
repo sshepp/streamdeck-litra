@@ -21,7 +21,9 @@ export class PowerMultiAction extends SingletonAction<PowerMultiSettings> {
 	private readonly gestures = new PowerGestureController();
 
 	override async onWillAppear(ev: WillAppearEvent<PowerMultiSettings>): Promise<void> {
-		await syncPowerKeyState(ev.action);
+		if (ev.action.isKey()) {
+			await syncPowerKeyState(ev.action);
+		}
 	}
 
 	override onWillDisappear(ev: WillDisappearEvent<PowerMultiSettings>): void {
