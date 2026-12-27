@@ -1,4 +1,5 @@
 import type { DialAction, KeyAction } from "@elgato/streamdeck";
+import type { JsonObject } from "@elgato/utils";
 
 import { isOnAll, toggleAll, turnOffAll, turnOnAll } from "../litra-manager";
 
@@ -87,7 +88,7 @@ function clearTimer(state: GestureState, key: "longPressTimer" | "doubleTapTimer
 	}
 }
 
-type PowerActionRef = DialAction | KeyAction;
+type PowerActionRef = DialAction<JsonObject> | KeyAction<JsonObject>;
 
 /** Sync the two-state Power icon from device on/off. */
 export async function syncPowerKeyState(action: PowerActionRef): Promise<void> {
@@ -122,7 +123,7 @@ export async function powerOff(action: PowerActionRef): Promise<void> {
 /** Wire KeyDown/KeyUp of a key action to multi-gesture power. */
 export function handleMultiKeyDown(
 	gestures: PowerGestureController,
-	action: KeyAction,
+	action: KeyAction<JsonObject>,
 ): void {
 	gestures.onKeyDown(action.id, () => {
 		void powerOff(action);
@@ -131,7 +132,7 @@ export function handleMultiKeyDown(
 
 export function handleMultiKeyUp(
 	gestures: PowerGestureController,
-	action: KeyAction,
+	action: KeyAction<JsonObject>,
 ): void {
 	gestures.onKeyUp(
 		action.id,

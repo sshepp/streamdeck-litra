@@ -1,6 +1,6 @@
 {
 	"name": "com.ssheppdev.litra",
-	"version": "1.1.3",
+	"version": "1.1.4",
 	"private": true,
 	"description": "Elgato Stream Deck plugin for Logitech Litra lights (Glow, Beam, Beam LX front light).",
 	"license": "MIT",
@@ -26,28 +26,31 @@
 		"watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.ssheppdev.litra\"",
 		"link": "streamdeck link com.ssheppdev.litra.sdPlugin",
 		"unlink": "streamdeck unlink com.ssheppdev.litra",
-		"validate": "npm run build && streamdeck validate com.ssheppdev.litra.sdPlugin",
-		"pack": "npm run build && streamdeck pack com.ssheppdev.litra.sdPlugin --force -o release --version $(node -p \"require('./package.json').version + '.0'\")"
+		"validate": "npm run typecheck && npm run build && streamdeck validate com.ssheppdev.litra.sdPlugin",
+		"pack": "npm run build && streamdeck pack com.ssheppdev.litra.sdPlugin --force -o release --version $(node -p \"require('./package.json').version + '.0'\")",
+		"typecheck": "tsc --noEmit"
 	},
 	"type": "module",
 	"devDependencies": {
-		"@elgato/cli": "^1.10.5",
-		"@rollup/plugin-commonjs": "^29.1.1",
+		"@elgato/cli": "^1.10.8",
+		"@elgato/utils": "^0.7.2",
+		"@rollup/plugin-commonjs": "^29.1.2",
 		"@rollup/plugin-node-resolve": "^16.1.0",
 		"@rollup/plugin-terser": "^1.1.0",
 		"@rollup/plugin-typescript": "^12.4.0",
-		"@tsconfig/node24": "^24.0.6",
-		"@types/node": "^24.19.5",
-		"rollup": "^4.71.0",
+		"@tsconfig/node26": "^26.0.2",
+		"@types/node": "^26.6.12",
+		"@typescript/native": "npm:typescript@^7.1.2",
+		"rollup": "^5.2.1",
 		"sharp": "^0.35.6",
-		"tslib": "^2.6.2",
-		"typescript": "~5.9.3"
+		"tslib": "^2.9.1",
+		"typescript": "npm:@typescript/typescript6@^6.0.2"
 	},
 	"dependencies": {
-		"@elgato/streamdeck": "^3.0.7",
+		"@elgato/streamdeck": "^3.0.9",
 		"litra": "^4.5.1"
 	},
 	"allowScripts": {
-		"node-hid@3.4.0": true
+		"node-hid@3.5.0": true
 	}
 }
